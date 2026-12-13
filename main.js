@@ -411,8 +411,13 @@ function executarSimulacao(chuvaSimulada) {
     if (alertaTopo) alertaTopo.style.display = "none";
   }
 
+  // Banner de alerta empurra a navbar; intensidade da chuva no hero
+  document.body.classList.toggle("tem-alerta", !!alertaTopo && alertaTopo.style.display === "block");
+  document.body.dataset.chuva = chuvaAtualGlobal >= 25 ? "forte" : chuvaAtualGlobal >= 5 ? "moderada" : chuvaAtualGlobal >= 1 ? "leve" : "nenhuma";
+
   renderizarMapa(chuvaAtualGlobal, filtroAtual);
   atualizarPontosApoioERotas(riscoPredominante, chuvaAtualGlobal);
+  if (typeof atualizarMeuBairro === "function") atualizarMeuBairro();
 }
 
 function setSimulacao(mm) {
@@ -452,7 +457,7 @@ function renderizarMapa(chuvaAtual, filtroNivel = "todos") {
       fillOpacity: 0.95
     }).bindPopup(`
       <div class="popup-risco" style="padding: 5px;">
-        <h3 style="margin: 0 0 5px 0; color: #1e293b;">${bairro.nome}</h3>
+        <h3 style="margin: 0 0 5px 0; color: var(--texto);">${bairro.nome}</h3>
         <p style="margin: 3px 0;">Nível de risco: <strong style="color:${corMarcador}">${nivel}</strong></p>
         <p style="margin: 3px 0;">Índice numérico: <strong>${bairro.risco.toFixed(2)}</strong></p>
         <p style="margin: 3px 0;">Chuva Simulada: <strong>${chuvaAtual} mm</strong></p>
@@ -502,6 +507,7 @@ fetch(previsaoURL)
     if (!container) return;
 
     container.innerHTML = "";
+    let html = "";
     const dias = {};
 
     data.list.forEach(item => {
@@ -521,7 +527,7 @@ fetch(previsaoURL)
         const umidade = item.main.humidity;
         const descricao = item.weather[0].description;
 
-        container.innerHTML += `
+        html += `
           <div class="previsao-card">
             <h3>${nomeDia}</h3>
             <p class="temperatura-dia">${temperatura}°C</p>
@@ -533,6 +539,7 @@ fetch(previsaoURL)
           </div>
         `;
       });
+    container.innerHTML = html;
   })
   .catch(err => console.error("Erro na previsão estendida:", err));
 
@@ -597,10 +604,10 @@ function atualizarPontosApoioERotas(riscoGeral, chuvaAtual) {
       icon: criarIconeApoio(ponto.categoria)
     }).bindPopup(`
       <div style="font-family: sans-serif; padding: 4px; max-width: 230px;">
-        <span style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: #64748b;">
+        <span style="font-size: 10px; font-weight: bold; text-transform: uppercase; color: var(--suave);">
           ${ponto.categoria.replace("_", " ")}
         </span>
-        <h4 style="margin: 3px 0 6px 0; color: #0f172a; font-size: 14px;">${ponto.nome}</h4>
+        <h4 style="margin: 3px 0 6px 0; color: var(--texto); font-size: 14px;">${ponto.nome}</h4>
         <p style="margin: 2px 0; font-size: 12px;"><strong>Tipo:</strong> ${ponto.tipo}</p>
         <p style="margin: 2px 0; font-size: 12px;"><strong>Capacidade:</strong> ${ponto.capacidade}</p>
         <p style="margin: 2px 0; font-size: 12px;"><strong>Endereço:</strong> ${ponto.endereco}</p>
@@ -737,18 +744,18 @@ function selecionarBairro(bairro) {
 
   const popupContent = `
     <div style="font-family: sans-serif; padding: 4px; max-width: 220px;">
-      <h3 style="margin: 0 0 4px 0; color: #0f172a; font-size: 15px;">${bairro.nome}</h3>
+      <h3 style="margin: 0 0 4px 0; color: var(--texto); font-size: 15px;">${bairro.nome}</h3>
       <div style="margin-bottom: 8px;">
         Status de Risco: 
         <span style="background: ${corBadge}; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px;">
           ${nivelBairro}
         </span>
       </div>
-      <hr style="border:0; border-top: 1px solid #e2e8f0; margin: 6px 0;">
-      <div style="font-size: 12px; color: #334155;">
+      <hr style="border:0; border-top: 1px solid var(--borda); margin: 6px 0;">
+      <div style="font-size: 12px; color: var(--texto);">
         <strong>Ponto de Apoio Referência:</strong><br>
         📍 ${apoioProximo ? apoioProximo.nome : "Não identificado"}<br>
-        <span style="color: #64748b; font-size: 11px;">Distância: ~${menorDistancia.toFixed(1)} km</span>
+        <span style="color: var(--suave); font-size: 11px;">Distância: ~${menorDistancia.toFixed(1)} km</span>
       </div>
     </div>
   `;
@@ -773,34 +780,178 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const btnTema = document.getElementById('btn-alternar-tema');
-  const iconeTema = document.getElementById('icone-tema');
-  const linkTema = document.getElementById('tema-css');
+// ==========================================
+// TEMA (escuro/claro) — um único style.css, controlado por data-tema
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const raiz = document.documentElement;
+  const btnTema = document.getElementById("btn-alternar-tema");
+  const icone = document.getElementById("icone-tema");
+  const aplicar = (t) => {
+    raiz.dataset.tema = t;
+    if (icone) icone.textContent = t === "claro" ? "☀️" : "🌙";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "claro" ? "#e6f7ff" : "#0a0a0b");
+  };
+  aplicar(raiz.dataset.tema || "escuro");
+  btnTema?.addEventListener("click", () => {
+    const novo = raiz.dataset.tema === "claro" ? "escuro" : "claro";
+    aplicar(novo);
+    try { localStorage.setItem("tema_supe", novo); } catch (e) {}
+  });
+});
 
-  const ARCHIVO_MODO_ESCURO = 'style_2.css'; 
-  const ARCHIVO_MODO_CLARO = 'style_claro.css';
+// ==========================================
+// INTERFACE: animações de chegada, navbar, chuva, hover com brilho
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector("nav");
+  const barra = document.getElementById("progresso");
 
-  function definirTema(tema) {
-    if (tema === 'claro') {
-      linkTema.setAttribute('href', ARCHIVO_MODO_CLARO);
-      if (iconeTema) iconeTema.textContent = '☀️';
-    } else {
-      linkTema.setAttribute('href', ARCHIVO_MODO_ESCURO);
-      if (iconeTema) iconeTema.textContent = '🌙';
-    }
+  // gotas de chuva no hero
+  const chuva = document.querySelector(".chuva");
+  if (chuva) for (let i = 0; i < 45; i++) {
+    const g = document.createElement("i");
+    g.style.cssText = `left:${Math.random() * 100}%;animation-duration:${0.6 + Math.random() * 0.7}s;animation-delay:${-Math.random() * 2}s;opacity:${0.3 + Math.random() * 0.6}`;
+    chuva.appendChild(g);
   }
 
-  const temaSalvo = localStorage.getItem('tema_supe') || 'escuro';
-  definirTema(temaSalvo);
+  // barra de progresso + navbar compacta ao rolar
+  const aoRolar = () => {
+    const d = document.documentElement;
+    barra.style.transform = `scaleX(${d.scrollTop / (d.scrollHeight - d.clientHeight) || 0})`;
+    nav.classList.toggle("rolou", d.scrollTop > 40);
+  };
+  addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
 
-  if (btnTema) {
-    btnTema.addEventListener('click', () => {
-      const eModoClaro = linkTema.getAttribute('href') === ARCHIVO_MODO_CLARO;
-      const novoTema = eModoClaro ? 'escuro' : 'claro';
-      
-      definirTema(novoTema);
-      localStorage.setItem('tema_supe', novoTema);
+  // animações de chegada
+  const alvos = document.querySelectorAll("[data-anim]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((itens) => {
+      itens.forEach((it) => {
+        if (!it.isIntersecting) return;
+        it.target.classList.add("visivel");
+        if (it.target.dataset.anim === "stagger") setTimeout(() => it.target.classList.add("pronto"), 1500);
+        io.unobserve(it.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    alvos.forEach((el) => io.observe(el));
+  } else alvos.forEach((el) => el.classList.add("visivel"));
+
+  // link ativo da navbar conforme a seção
+  const links = [...document.querySelectorAll(".links a")];
+  const ioNav = new IntersectionObserver((itens) => {
+    itens.forEach((it) => {
+      if (it.isIntersecting) links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + it.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) ioNav.observe(s); });
+  links.forEach((a) => a.addEventListener("click", () => nav.classList.remove("aberto")));
+
+  // brilho que segue o mouse nos cards
+  const SEL = ".card,.objetivo-card,.previsao-card,.painel-card,.contato-info,.contato-formulario,.sos-coluna,.simulation-card";
+  let quadro;
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest?.(SEL);
+    if (!el) return;
+    cancelAnimationFrame(quadro);
+    quadro = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  }, { passive: true });
+
+  // garante o tamanho correto do mapa após as animações/carregamento
+  addEventListener("load", () => mapa.invalidateSize());
+});
+
+
+// ==========================================
+// PREPARE-SE: Meu bairro, kit de emergência e guia
+// ==========================================
+const nivelDe = (r) => (r >= 0.75 ? "Extremo" : r >= 0.55 ? "Alto" : r >= 0.35 ? "Médio" : "Baixo");
+const classeNivel = { Extremo: "extremo", Alto: "alto", "Médio": "medio", Baixo: "baixo" };
+const DICAS = {
+  Extremo: "Evite sair. Se estiver em área baixa, vá agora para um ponto alto ou abrigo e ligue 199.",
+  Alto: "Redobre a atenção, evite ruas alagáveis e deixe documentos e celular carregado à mão.",
+  "Médio": "Acompanhe a previsão e evite estacionar em locais baixos.",
+  Baixo: "Situação estável. Aproveite para montar seu kit de emergência."
+};
+
+function atualizarMeuBairro() {
+  const sel = document.getElementById("sel-bairro");
+  const out = document.getElementById("res-bairro");
+  if (!sel || !out || sel.value === "") return;
+  const i = Number(sel.value);
+  const b = bairros[i];
+  if (!b || b.risco === undefined) return;
+  const n = nivelDe(b.risco);
+  let ap = null, d = Infinity;
+  pontosApoio.forEach((p) => { const k = calcularDistancia(b.coords, p.coords); if (k < d) { d = k; ap = p; } });
+  out.innerHTML = `
+    <p><strong>${b.nome}</strong> · risco <span class="tag ${classeNivel[n]}">${n}</span> (índice ${b.risco.toFixed(2)})</p>
+    <p>${DICAS[n]}</p>
+    <p>🏠 Apoio mais próximo: <strong>${ap.nome}</strong> (~${d.toFixed(1)} km)
+      · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ap.coords[0]},${ap.coords[1]}">Traçar rota</a>
+      · <a href="#mapa-risco" onclick="selecionarBairro(bairros[${i}])">Ver no mapa</a></p>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // --- Meu bairro ---
+  const sel = document.getElementById("sel-bairro");
+  if (sel) {
+    bairros.map((b, i) => ({ nome: b.nome, i })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+      .forEach(({ nome, i }) => sel.add(new Option(nome, i)));
+    sel.addEventListener("change", atualizarMeuBairro);
+    document.getElementById("btn-localizar")?.addEventListener("click", () => {
+      const out = document.getElementById("res-bairro");
+      if (!navigator.geolocation) { out.textContent = "Seu navegador não suporta localização."; return; }
+      out.textContent = "Buscando sua localização...";
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const me = [pos.coords.latitude, pos.coords.longitude];
+        let melhor = 0, menor = Infinity;
+        bairros.forEach((b, i) => { const k = calcularDistancia(me, b.coords); if (k < menor) { menor = k; melhor = i; } });
+        if (menor > 15) { out.textContent = "Você parece estar fora de Guarulhos. Escolha um bairro na lista."; return; }
+        sel.value = melhor;
+        atualizarMeuBairro();
+      }, () => { out.textContent = "Não foi possível obter sua localização. Escolha seu bairro na lista."; });
     });
   }
+
+  // --- Kit de emergência (salvo no navegador) ---
+  const itens = ["Água (3 litros por pessoa/dia)", "Lanterna e pilhas", "Carregador portátil", "Documentos em saco plástico", "Medicamentos essenciais", "Alimentos não perecíveis", "Rádio a pilha", "Apito e lista de contatos"];
+  const lista = document.getElementById("lista-kit");
+  if (lista) {
+    let salvo = [];
+    try { salvo = JSON.parse(localStorage.getItem("kit_supe")) || []; } catch (e) {}
+    const atualizar = () => {
+      const marcados = [...lista.querySelectorAll("input:checked")].map((x) => Number(x.value));
+      document.getElementById("barra-kit").style.width = (marcados.length / itens.length) * 100 + "%";
+      document.getElementById("txt-kit").textContent = marcados.length === itens.length ? "✅ Kit completo! Você está preparado." : `${marcados.length} de ${itens.length} itens`;
+      try { localStorage.setItem("kit_supe", JSON.stringify(marcados)); } catch (e) {}
+    };
+    itens.forEach((t, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<label><input type="checkbox" value="${i}" ${salvo.includes(i) ? "checked" : ""}><span>${t}</span></label>`;
+      li.querySelector("input").addEventListener("change", atualizar);
+      lista.appendChild(li);
+    });
+    atualizar();
+  }
+
+  // --- Guia de segurança ---
+  const GUIA = {
+    antes: ["Salve os números 199, 193 e 192 no celular", "Combine um ponto de encontro com a família", "Limpe calhas, ralos e bueiros perto de casa", "Guarde documentos e eletrônicos em locais altos"],
+    durante: ["Desligue a energia e o gás", "Nunca atravesse ruas alagadas, a pé ou de carro", "Vá para o ponto mais alto e seguro", "Evite contato com a água da enchente"],
+    depois: ["Só volte para casa quando for liberado", "Não religue a energia com a casa molhada", "Descarte alimentos que tiveram contato com a água", "Desinfete o local e avise a Defesa Civil (199)"]
+  };
+  const ul = document.getElementById("lista-guia");
+  const abas = document.querySelectorAll(".aba");
+  const mostrar = (k) => {
+    abas.forEach((a) => a.classList.toggle("ativa", a.dataset.aba === k));
+    ul.innerHTML = GUIA[k].map((t, i) => `<li style="animation-delay:${i * 70}ms">${t}</li>`).join("");
+  };
+  abas.forEach((a) => a.addEventListener("click", () => mostrar(a.dataset.aba)));
+  if (ul) mostrar("antes");
 });

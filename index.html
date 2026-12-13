@@ -6,11 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPE</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" id="tema-css" href="style_2.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <script>try{document.documentElement.dataset.tema=localStorage.getItem('tema_supe')||'escuro'}catch(e){document.documentElement.dataset.tema='escuro'}</script>
 </head>
-<body class="bg-grid" id="corpo-site">
+<body id="corpo-site">
+  <div id="progresso"></div>
 
   <!-- BANNER DE ALERTA NO TOPO -->
   <div class="alerta-topo" id="alerta-topo">
@@ -27,6 +31,7 @@
     <div class="links">
       <a href="#inicio">Início</a>
       <a href="#clima">Clima</a>
+      <a href="#preparese">Prepare-se</a>
       <a href="#mapa-risco">Mapa de Risco</a>
       <a href="#contato">Contato</a>
     </div>
@@ -38,6 +43,7 @@
         <span id="icone-tema">🌙</span>
       </button>
 
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false" onclick="this.closest('nav').classList.toggle('aberto');this.setAttribute('aria-expanded',this.closest('nav').classList.contains('aberto'))">☰</button>
       <!-- BOTÃO SOS -->
       <a href="#sos-emergencia" class="btn-sos">
         <span class="sos-icon">🚨</span> SOS EMERGÊNCIA
@@ -48,20 +54,22 @@
   <div class="container">
 
     <header class="hero" id="inicio">
-      <div class="hero-texto">
+      <div class="chuva" aria-hidden="true"></div>
+      <div data-anim="esq" class="hero-texto">
+        <span class="selo"><b></b> Monitoramento ativo</span>
         <h1>Antecipe riscos. Proteja vidas.</h1>
         <p>
           Monitoramento climático, alertas preventivos e
           informações em tempo real.
         </p>
         <div class="hero-botoes">
-          <a href="#clima">Previsão do tempo</a>
-          <a href="#mapa-risco">Ver mapa de risco</a>
-          <a href="#contato">Contato</a>
+          <a class="btn-p" href="#clima">Previsão do tempo</a>
+          <a class="btn-s" href="#mapa-risco">Ver mapa de risco</a>
+          <a class="btn-s" href="#contato">Contato</a>
         </div>
       </div>
 
-      <div class="hero-imagem">
+      <div data-anim="dir" class="hero-imagem">
         <img
           src="https://b3577058.smushcdn.com/3577058/wp-content/uploads/2022/05/Viaduto-Cidade-Guarulhos-sp-viviane-giacometti-720x511.jpg?lossy=1&strip=0&webp=1"
           alt="Guarulhos"
@@ -73,23 +81,26 @@
 
       <!-- FUNCIONALIDADES -->
       <section class="funcionalidades">
-        <span class="mini-titulo">Funcionalidades</span>
-        <h2>Ferramentas para monitoramento e prevenção</h2>
-        <p class="descricao">
+        <span data-anim class="mini-titulo">Funcionalidades</span>
+        <h2 data-anim>Ferramentas para monitoramento e prevenção</h2>
+        <p data-anim class="descricao">
           O SUPE reúne informações climáticas, alertas preventivos e monitoramento em tempo real
           para ajudar a população de Guarulhos.
         </p>
 
-        <div class="cards">
+        <div data-anim="stagger" class="cards">
           <div class="card">
+            <span class="icone">🌦️</span>
             <h3>Previsão do tempo</h3>
             <p>Acompanhe previsões climáticas e possíveis chuvas intensas.</p>
           </div>
           <div class="card">
+            <span class="icone">🗺️</span>
             <h3>Mapa de risco</h3>
             <p>Visualize áreas vulneráveis a enchentes em Guarulhos.</p>
           </div>
           <div class="card">
+            <span class="icone">🔔</span>
             <h3>Alertas preventivos</h3>
             <p>Receba informações importantes sobre riscos climáticos.</p>
           </div>
@@ -98,15 +109,15 @@
 
       <!-- SOBRE -->
       <section class="sobre">
-        <div class="sobre-imagem">
+        <div data-anim="esq" class="sobre-imagem">
           <img
             src="https://img.dhost.cloud/RSD5HeqdV6uE018CybkcsE_pXSE=/971x566/smart/https://tdan.nyc3.digitaloceanspaces.com/images/7c768/518f68807e214acd6ba2d34f3537b1e6575.png"
             alt="Enchentes em Guarulhos"
           >
         </div>
-        <div class="sobre-texto">
-          <span class="mini-titulo">Sobre o projeto</span>
-          <h2>Tecnologia e conscientização para reduzir os impactos das enchentes</h2>
+        <div data-anim="dir" class="sobre-texto">
+          <span data-anim class="mini-titulo">Sobre o projeto</span>
+          <h2 data-anim>Tecnologia e conscientização para reduzir os impactos das enchentes</h2>
           <p>
             O SUPE é um projeto escolar desenvolvido com o objetivo de unir tecnologia, informação
             climática e prevenção.
@@ -116,19 +127,22 @@
 
       <!-- OBJETIVOS -->
       <section class="objetivos" id="objetivos">
-        <span class="mini-titulo">Objetivos</span>
-        <h2>Como o SUPE busca ajudar a população</h2>
+        <span data-anim class="mini-titulo">Objetivos</span>
+        <h2 data-anim>Como o SUPE busca ajudar a população</h2>
 
-        <div class="objetivos-cards">
+        <div data-anim="stagger" class="objetivos-cards">
           <div class="objetivo-card">
+            <span class="icone">🛡️</span>
             <h3>Prevenção</h3>
             <p>Alertas e informações sobre riscos climáticos.</p>
           </div>
           <div class="objetivo-card">
+            <span class="icone">📡</span>
             <h3>Monitoramento</h3>
             <p>Dados climáticos e mapas em tempo real.</p>
           </div>
           <div class="objetivo-card">
+            <span class="icone">🧱</span>
             <h3>Protótipo Físico</h3>
             <p>Maquete com pisos permeáveis.</p>
           </div>
@@ -137,45 +151,74 @@
 
       <!-- CLIMA -->
       <section class="clima" id="clima">
-        <span class="mini-titulo">Clima em tempo real</span>
-        <h2>Condições climáticas atuais em Guarulhos</h2>
+        <span data-anim class="mini-titulo">Clima em tempo real</span>
+        <h2 data-anim>Condições climáticas atuais em Guarulhos</h2>
 
-        <div class="clima-card">
-          <h2>Guarulhos, SP</h2>
+        <div data-anim="zoom" class="clima-card">
+          <h2 data-anim>Guarulhos, SP</h2>
           <p class="data-clima" id="data-clima"></p>
           <span class="emoji-clima" id="emoji-clima">☀️</span>
           <div id="temperatura">--°C</div>
           <div id="descricao-clima">Carregando...</div>
           <div class="linha-clima"></div>
-          <div class="info-clima" id="info-clima"></div>
+          <div data-anim="stagger" class="info-clima" id="info-clima"></div>
         </div>
       </section>
 
       <!-- PREVISÃO -->
       <section class="previsao-semana" id="previsao">
-        <span class="mini-titulo">Previsão da semana</span>
-        <h2>Próximos dias em Guarulhos</h2>
-        <div class="previsao-cards" id="previsao-cards"></div>
+        <span data-anim class="mini-titulo">Previsão da semana</span>
+        <h2 data-anim>Próximos dias em Guarulhos</h2>
+        <div data-anim="stagger" class="previsao-cards" id="previsao-cards"></div>
       </section>
 
       <!-- ALERTA -->
       <section class="alerta-climatico" id="alerta">
-        <div class="alerta-box" id="alerta-box">
+        <div data-anim class="alerta-box" id="alerta-box">
           <h3 id="alerta-titulo">Monitoramento climático ativo</h3>
           <p id="alerta-texto">Verificando condições climáticas...</p>
         </div>
       </section>
 
+      <!-- PREPARE-SE -->
+      <section class="prepare" id="preparese">
+        <span data-anim class="mini-titulo">Prepare-se</span>
+        <h2 data-anim>Ferramentas para se proteger antes da chuva</h2>
+        <p data-anim class="descricao">Descubra o risco do seu bairro, monte seu kit de emergência e saiba o que fazer em cada etapa de uma enchente.</p>
+        <div data-anim="stagger" class="cards prep-grid">
+          <div class="card">
+            <span class="icone">📍</span>
+            <h3>Meu bairro agora</h3>
+            <select id="sel-bairro" aria-label="Escolha seu bairro"><option value="">Escolha seu bairro</option></select>
+            <button type="button" class="btn-sim" id="btn-localizar">📡 Usar minha localização</button>
+            <div id="res-bairro" class="res-bairro">Selecione um bairro para ver o risco atual e o abrigo mais próximo.</div>
+          </div>
+          <div class="card">
+            <span class="icone">🎒</span>
+            <h3>Kit de emergência</h3>
+            <div class="progresso-kit"><div id="barra-kit"></div></div>
+            <p id="txt-kit">0 de 8 itens</p>
+            <ul id="lista-kit" class="lista-kit"></ul>
+          </div>
+          <div class="card">
+            <span class="icone">📋</span>
+            <h3>Guia de segurança</h3>
+            <div class="abas"><button type="button" class="aba ativa" data-aba="antes">Antes</button><button type="button" class="aba" data-aba="durante">Durante</button><button type="button" class="aba" data-aba="depois">Depois</button></div>
+            <ul id="lista-guia" class="lista-guia"></ul>
+          </div>
+        </div>
+      </section>
+
       <!-- MAPA & SIMULAÇÃO -->
       <section class="mapa-risco" id="mapa-risco">
-        <span class="mini-titulo">Monitoramento urbano</span>
-        <h2>Áreas com maior risco de enchentes</h2>
-        <p class="descricao">
+        <span data-anim class="mini-titulo">Monitoramento urbano</span>
+        <h2 data-anim>Áreas com maior risco de enchentes</h2>
+        <p data-anim class="descricao">
           Visualize regiões vulneráveis e acompanhe pontos críticos de alagamento em Guarulhos.
         </p>
 
         <!-- PAINEL DE SIMULAÇÃO DE CHUVA INTEGRADO -->
-        <div class="simulation-card">
+        <div data-anim class="simulation-card">
           <h3>Simulador de Impacto Pluvial Global</h3>
           <p class="sim-desc">Ajuste o volume de chuva para simular o comportamento de todo o site e do mapa em tempo real:</p>
           
@@ -185,7 +228,7 @@
               <span class="chuva-badge"><strong id="val-chuva">12</strong> mm</span>
             </div>
             
-            <input type="range" id="slider-chuva" min="0" max="60" value="12" oninput="executarSimulacao(this.value)">
+            <input type="range" id="slider-chuva" min="0" max="60" value="12">
             
             <div class="btn-group">
               <button type="button" class="btn-sim" onclick="setSimulacao(2)">Chuva Fraca (2mm)</button>
@@ -197,7 +240,7 @@
         </div>
 
         <!-- BARRA DE PESQUISA DE BAIRRO E FILTROS -->
-        <div class="busca-e-filtros-container">
+        <div data-anim class="busca-e-filtros-container">
           <div class="barra-pesquisa-bairro">
             <input 
               type="text" 
@@ -218,17 +261,17 @@
           </div>
         </div>
 
-        <div class="mapa-wrapper">
+        <div data-anim="zoom" class="mapa-wrapper">
           <div id="mapa-guarulhos"></div>
         </div>
 
         <!-- PAINEL SUPERVISOR -->
-        <div class="painel-supervisor">
+        <div data-anim class="painel-supervisor">
           <div class="painel-header">
             <h3>Painel Supervisor</h3>
           </div>
 
-          <div class="painel-grid">
+          <div data-anim="stagger" class="painel-grid">
             <!-- STATUS -->
             <div class="painel-card status-card">
               <span class="painel-label">STATUS DO SISTEMA</span>
@@ -262,7 +305,7 @@
         </div>
 
         <!-- LEGENDA DO MAPA -->
-        <div class="legenda-mapa">
+        <div data-anim class="legenda-mapa">
           <div class="item-legenda">
             <span class="cor extremo"></span> Extremo
           </div>
@@ -280,14 +323,14 @@
 
       <!-- SEÇÃO DE EMERGÊNCIA SOS -->
       <section class="sos-section" id="sos-emergencia">
-        <div class="sos-card">
-          <span class="mini-titulo sos-tag">Atendimento Imediato</span>
-          <h2>🚨 Números de Emergência e Rotas de Fuga</h2>
-          <p class="descricao">
+        <div data-anim="zoom" class="sos-card">
+          <span data-anim class="mini-titulo sos-tag">Atendimento Imediato</span>
+          <h2 data-anim>🚨 Números de Emergência e Rotas de Fuga</h2>
+          <p data-anim class="descricao">
             Em caso de alagamento, enxurrada ou deslizamento em Guarulhos, entre em contato imediatamente com os órgãos oficiais e siga as orientações de segurança.
           </p>
 
-          <div class="sos-grid">
+          <div data-anim="stagger" class="sos-grid">
             <div class="sos-coluna">
               <h3>📞 Números Úteis</h3>
               <ul class="lista-emergencia">
@@ -314,14 +357,14 @@
 
       <!-- CONTATO -->
       <section class="contato-section" id="contato">
-        <span class="mini-titulo">Fale com a equipe</span>
-        <h2>Entre em contato com o SUPE</h2>
-        <p class="descricao">
+        <span data-anim class="mini-titulo">Fale com a equipe</span>
+        <h2 data-anim>Entre em contato com o SUPE</h2>
+        <p data-anim class="descricao">
           Encontrou algum problema, possui sugestões ou deseja enviar feedback sobre o projeto?
           Entre em contato conosco.
         </p>
 
-        <div class="contato-container">
+        <div data-anim="stagger" class="contato-container">
           <div class="contato-info">
             <h3>📍 Informações</h3>
             <p>
@@ -349,7 +392,7 @@
     <footer>
       <div class="footer-conteudo">
         <div class="footer-info">
-          <h2>SUPE</h2>
+          <h2 data-anim>SUPE</h2>
           <p>
             Projeto escolar voltado ao monitoramento climático e prevenção de enchentes em Guarulhos.
           </p>
@@ -367,7 +410,7 @@
   </div>
 
 <!-- LEAFLET & HEATMAP -->
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- Usar a versão estável do CDNJS para o plugin de Heatmap evita conflitos de chave -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
