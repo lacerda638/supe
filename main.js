@@ -89,165 +89,6 @@ const bairros = [
   { nome: "Capelinha", coords: [-23.355, -46.475], vulnerabilidade: 5, historico: 3, drenagem: 4 }
 ];
 
-// ==========================================
-// BASE DE DADOS: PONTOS DE APOIO E ABRIGOS
-// ==========================================
-const pontosApoio = [
-  {
-    id: "ponto-1",
-    nome: "Estádio Municipal Cícero Miranda",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "Ginásio / Alojamento",
-    coords: [-23.4618, -46.5475],
-    endereco: "Vila Galvão, Guarulhos - SP",
-    capacidade: "500 pessoas",
-    contato: "(11) 2451-5588",
-    bairrosAtendidos: ["Vila Galvão", "Torres Tibagy", "Gopoúva"]
-  },
-  {
-    id: "ponto-2",
-    nome: "EPG Amador Bueno",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "Escola Municipal",
-    coords: [-23.4475, -46.4180],
-    endereco: "Pimentas, Guarulhos - SP",
-    capacidade: "250 pessoas",
-    contato: "(11) 2484-1000",
-    bairrosAtendidos: ["Pimentas", "Jardim Maria Dirce", "Jardim Centenário"]
-  },
-  {
-    id: "ponto-3",
-    nome: "UPA Cumbica",
-    categoria: "SAUDE_EMERGENCIA",
-    tipo: "Unidade de Pronto Atendimento 24h",
-    coords: [-23.4410, -46.4620],
-    endereco: "Av. Curuçá, 250 - Cumbica",
-    capacidade: "Atendimento 24h",
-    contato: "192 / (11) 2412-0000",
-    bairrosAtendidos: ["Cumbica", "Jardim Nova Cumbica"]
-  },
-  {
-    id: "ponto-4",
-    nome: "5º Grupamento de Bombeiros / Posto Macedo",
-    categoria: "DEFESA_RESGATE",
-    tipo: "Corpo de Bombeiros / Resgate",
-    coords: [-23.4580, -46.5150],
-    endereco: "Av. Mariana Ubaldina do Espírito Santo, 731",
-    capacidade: "Unidade Operacional",
-    contato: "193",
-    bairrosAtendidos: ["Macedo", "Centro", "Bom Clima"]
-  },
-  {
-    id: "ponto-5",
-    nome: "CEU Paraíso Alvorada / EPG",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Escola de Apoio",
-    coords: [-23.4870, -46.4250],
-    endereco: "Vila Any, Guarulhos - SP",
-    capacidade: "400 pessoas",
-    contato: "(11) 2480-2000",
-    bairrosAtendidos: ["Vila Any", "Jardim Pantanal", "Itaim"]
-  },
-  {
-    id: "ponto-6",
-    nome: "CEU Pimentas",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Centro Comunitário",
-    coords: [-23.4402, -46.4023],
-    endereco: "Estr. do Caminho Velho, 351 - Pimentas",
-    capacidade: "600 pessoas",
-    contato: "(11) 2484-4122",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-7",
-    nome: "CEU Presidente Dutra",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Centro Comunitário",
-    coords: [-23.4158, -46.4431],
-    endereco: "Rua Valdemar de Paula, 132 - Jd. Presidente Dutra",
-    capacidade: "450 pessoas",
-    contato: "(11) 2431-3000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-8",
-    nome: "CEU Bambi / Bonsucesso",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Centro Comunitário",
-    coords: [-23.3872, -46.4089],
-    endereco: "Rua Virasoro, 400 - Parque Residencial Bambi",
-    capacidade: "400 pessoas",
-    contato: "(11) 2408-5500",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-9",
-    nome: "CEU Continental",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Centro Comunitário",
-    coords: [-23.4198, -46.5491],
-    endereco: "Rua Sete de Setembro, 257 - Parque Continental",
-    capacidade: "350 pessoas",
-    contato: "(11) 2086-1000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-10",
-    nome: "UPA São João",
-    categoria: "SAUDE_EMERGENCIA",
-    tipo: "Unidade de Pronto Atendimento 24h",
-    coords: [-23.3981, -46.4621],
-    endereco: "Rua Jamil João Zarif, 651 - Jd. São João",
-    capacidade: "Atendimento 24h",
-    contato: "192 / (11) 2468-0000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-11",
-    nome: "Hospital Geral de Guarulhos (HGG)",
-    categoria: "SAUDE_EMERGENCIA",
-    tipo: "Hospital Regional / Emergência",
-    coords: [-23.4428, -46.5025],
-    endereco: "Alameda dos Lírios, 300 - Parque Cecap",
-    capacidade: "Atendimento de Alta Complexidade",
-    contato: "(11) 2408-8000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-12",
-    nome: "Hospital Municipal Urgências (HMU)",
-    categoria: "SAUDE_EMERGENCIA",
-    tipo: "Hospital de Urgência",
-    coords: [-23.4831, -46.5385],
-    endereco: "Rua José Maurício, 191 - Centro",
-    capacidade: "Atendimento 24h",
-    contato: "(11) 2472-5000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-13",
-    nome: "CEU Cumbica",
-    categoria: "ABRIGO_TEMPORARIO",
-    tipo: "CEU / Centro Comunitário",
-    coords: [-23.4431, -46.4528],
-    endereco: "Av. Atalaia do Norte, 743 - Cumbica",
-    capacidade: "500 pessoas",
-    contato: "(11) 2412-1000",
-    bairrosAtendidos: []
-  },
-  {
-    id: "ponto-14",
-    nome: "Sede da Defesa Civil de Guarulhos",
-    categoria: "DEFESA_RESGATE",
-    tipo: "Defesa Civil / Central de Resgate",
-    coords: [-23.4688, -46.5262],
-    endereco: "Rua Doutor Nilo Peçanha, 125 - Centro",
-    capacidade: "Central de Operações e Monitoramento",
-    contato: "199 / (11) 2408-3000",
-    bairrosAtendidos: []
-  }
-];
 
 // Helper para atualização de elementos DOM com verificação
 function atualizarElemento(id, valor) {
@@ -920,7 +761,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Kit de emergência (salvo no navegador) ---
-  const itens = ["Água (3 litros por pessoa/dia)", "Lanterna e pilhas", "Carregador portátil", "Documentos em saco plástico", "Medicamentos essenciais", "Alimentos não perecíveis", "Rádio a pilha", "Apito e lista de contatos"];
+  const itens = window.SUPE_KIT_ITENS;
   const lista = document.getElementById("lista-kit");
   if (lista) {
     let salvo = [];
@@ -938,6 +779,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lista.appendChild(li);
     });
     atualizar();
+    window.addEventListener('supe:kit', () => { let s = []; try { s = JSON.parse(localStorage.getItem('kit_supe')) || []; } catch (e) {} lista.querySelectorAll('input').forEach((x) => x.checked = s.includes(Number(x.value))); atualizar(); });
   }
 
   // --- Guia de segurança ---
@@ -955,3 +797,355 @@ document.addEventListener("DOMContentLoaded", () => {
   abas.forEach((a) => a.addEventListener("click", () => mostrar(a.dataset.aba)));
   if (ul) mostrar("antes");
 });
+
+//asdasdasd
+
+const V = "supe-v2", TILES = "supe-tiles-v1";
+const LOCAL = ["./", "index.html", "style.css", "emergencia.css", "main.js", "dados.js", "emergencia.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const REMOTO = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js", "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil((async () => {
+    const c = await caches.open(V);
+    await Promise.allSettled([...LOCAL.map((u) => c.add(u)), ...REMOTO.map((u) => fetch(u, { mode: "no-cors" }).then((r) => c.put(u, r)))]);
+    self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k !== V && k !== TILES) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+const salvar = async (nome, req, res) => { if (res && (res.ok || res.type === "opaque")) (await caches.open(nome)).put(req, res.clone()); return res; };
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET") return;
+  if (url.hostname.includes("openweathermap.org")) return; // clima: sempre ao vivo, nunca em cache
+  if (url.hostname.endsWith("tile.openstreetmap.org")) { // mapa: cache primeiro
+    e.respondWith(caches.match(req).then((c) => c || fetch(req).then((r) => salvar(TILES, req, r)).catch(() => Response.error())));
+    return;
+  }
+  if (req.mode === "navigate") { // páginas: rede primeiro, cache se offline
+    e.respondWith(fetch(req).then((r) => salvar(V, req, r)).catch(async () => (await caches.match(req, { ignoreSearch: true })) || (await caches.match("index.html"))));
+    return;
+  }
+  e.respondWith(caches.match(req).then((c) => { // arquivos: cache e atualiza em segundo plano
+    const rede = fetch(req).then((r) => salvar(V, req, r)).catch(() => c);
+    return c || rede;
+  }));
+});
+
+// SUPE — Modo Emergência (offline). Não depende de Leaflet nem de rede.
+window.SUPE_KIT_ITENS = ["Água (3 litros por pessoa/dia)", "Lanterna e pilhas", "Carregador portátil", "Documentos em saco plástico", "Medicamentos essenciais", "Alimentos não perecíveis", "Rádio a pilha", "Apito e lista de contatos"];
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const tel = (n) => String(n).replace(/[^\d+]/g, "");
+
+  const FONES = [["Defesa Civil", "199"], ["Corpo de Bombeiros", "193"], ["SAMU", "192"], ["Polícia Militar", "190"]];
+  const GUIA = [
+    ["🛡️", "O que fazer antes de uma enchente", ["Cadastre seu CEP no 40199 (SMS) para receber alertas da Defesa Civil.", "Combine com a família um ponto de encontro e uma rota de fuga para áreas altas.", "Guarde documentos e eletrônicos em saco plástico, em local alto.", "Mantenha o celular carregado e o kit de emergência pronto.", "Aprenda a desligar a energia e o gás."]],
+    ["🌊", "Como agir durante uma enchente", ["Desligue a energia e o gás, se der tempo e se o local estiver seco.", "Vá para um ponto alto e seguro. Não espere a água subir.", "Nunca atravesse ruas alagadas, a pé ou de carro: pouca água forte já derruba uma pessoa e arrasta um veículo.", "Fique longe de fios caídos, postes e bueiros abertos.", "Evite contato com a água da enchente (risco de leptospirose).", "Ajude primeiro crianças, idosos e pessoas com dificuldade de locomoção."]],
+    ["🧹", "Cuidados após o fim da enchente", ["Só volte para casa quando as autoridades liberarem.", "Não religue a energia com a casa molhada: chame um eletricista.", "Descarte alimentos e remédios que tiveram contato com a água.", "Beba só água fervida ou tratada (2 gotas de água sanitária pura por litro, aguardar 30 min).", "Use botas e luvas na limpeza; desinfete o que tocou na água.", "Febre, dor muscular ou olhos vermelhos até 30 dias depois: procure uma UPA ou UBS e conte sobre o contato com a água."]],
+    ["⚠️", "Como evitar situações de risco", ["Não estacione nem pare em locais baixos, embaixo de viadutos ou perto de córregos.", "Evite sair durante chuva forte; adie deslocamentos.", "Não jogue lixo nas ruas e bueiros.", "Em encostas, fique atento a rachaduras, árvores inclinadas e barulho de terra: saia e avise a Defesa Civil.", "Não se abrigue sob árvores ou postes."]],
+    ["📞", "Quando procurar ajuda das autoridades", ["Risco imediato à vida, pessoa presa ou afogamento: Bombeiros, 193.", "Pessoa ferida ou passando mal: SAMU, 192.", "Risco de desabamento, deslizamento, rachaduras ou necessidade de abrigo: Defesa Civil, 199.", "Crime ou saque: Polícia Militar, 190.", "Ligue só em caso real, para manter as linhas livres."]]
+  ];
+
+  const raiz = document.createElement("div");
+  raiz.id = "emg"; raiz.className = "emg"; raiz.hidden = true;
+  raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-labelledby", "emg-titulo");
+  raiz.innerHTML = `
+    <div class="emg-topo">
+      <button type="button" class="emg-btn-topo" id="emg-voltar" hidden>← Voltar</button>
+      <h2 id="emg-titulo">🛟 Modo Emergência</h2>
+      <button type="button" class="emg-btn-topo" id="emg-fechar" aria-label="Fechar Modo Emergência">✕ Fechar</button>
+    </div>
+    <div class="emg-status" id="emg-status" role="status"></div>
+    <div class="emg-corpo">
+      <section id="emg-home">
+        <h3>📞 Ligue agora</h3>
+        <div class="emg-tel">${FONES.map(([n, f]) => `<a class="emg-ligar" href="tel:${f}"><span>${n}</span><b>${f}</b></a>`).join("")}</div>
+        <h3>Consulte sem internet</h3>
+        <div class="emg-tiles">
+          <button type="button" class="emg-tile" data-ir="guia" style="--c:var(--prim)"><span>📋</span>Orientações de segurança</button>
+          <button type="button" class="emg-tile" data-ir="plano" style="--c:var(--roxo)"><span>👨‍👩‍👧</span>Plano familiar</button>
+          <button type="button" class="emg-tile" data-ir="kit" style="--c:var(--verde)"><span>🎒</span>Kit de emergência</button>
+          <button type="button" class="emg-tile" data-ir="info" style="--c:var(--laranja)"><span>📒</span>Informações salvas</button>
+        </div>
+      </section>
+      <section id="emg-guia" hidden>
+        <h3>Orientações de segurança</h3>
+        ${GUIA.map(([i, t, l], k) => `<details${k === 1 ? " open" : ""}><summary>${i} ${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></details>`).join("")}
+        <p class="emg-nota">Baseado em orientações públicas da Defesa Civil e do Ministério da Saúde. Em caso de dúvida, ligue 199.</p>
+      </section>
+      <section id="emg-plano" hidden>
+        <h3>Plano familiar</h3>
+        <p class="emg-nota" id="emg-plano-msg">Preencha uma vez. Fica salvo neste aparelho e abre sem internet.</p>
+        <div id="emg-plano-campos"></div>
+      </section>
+      <section id="emg-kit" hidden>
+        <h3>Kit de emergência</h3>
+        <div class="progresso-kit"><div id="emg-barra-kit"></div></div>
+        <p id="emg-txt-kit" class="emg-nota"></p>
+        <div id="emg-lista-kit"></div>
+      </section>
+      <section id="emg-info" hidden>
+        <h3>Meus contatos importantes</h3>
+        <div id="emg-contatos"></div>
+        <form id="emg-form-contato" class="emg-form">
+          <input name="nome" placeholder="Nome (ex.: Mãe)" required maxlength="40" aria-label="Nome do contato">
+          <input name="fone" type="tel" inputmode="tel" placeholder="Telefone com DDD" required maxlength="20" aria-label="Telefone">
+          <button type="submit" class="emg-add">+ Salvar contato</button>
+        </form>
+        <h3>Pontos de apoio conhecidos</h3>
+        <div id="emg-apoios"></div>
+      </section>
+    </div>`;
+  document.body.appendChild(raiz);
+
+  // ---------- navegação interna ----------
+  const TITULOS = { home: "🛟 Modo Emergência", guia: "Orientações", plano: "Plano familiar", kit: "Kit de emergência", info: "Informações salvas" };
+  const ir = (id) => {
+    raiz.querySelectorAll(".emg-corpo > section").forEach((s) => (s.hidden = s.id !== "emg-" + id));
+    $("#emg-voltar").hidden = id === "home";
+    $("#emg-titulo").textContent = TITULOS[id];
+    if (id === "kit") desenharKit();
+    if (id === "info") { desenharContatos(); desenharApoios(); }
+    $(".emg-corpo").scrollTop = 0;
+  };
+  raiz.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => ir(b.dataset.ir)));
+  $("#emg-voltar").addEventListener("click", () => ir("home"));
+
+  const abrir = (empurrar = true) => {
+    raiz.hidden = false; document.body.classList.add("emg-aberto"); ir("home"); status();
+    if (empurrar) history.pushState({ emg: 1 }, "", "#emergencia");
+    $("#emg-fechar").focus();
+  };
+  const fechar = (veioDoHistorico) => {
+    if (raiz.hidden) return;
+    raiz.hidden = true; document.body.classList.remove("emg-aberto");
+    if (!veioDoHistorico && history.state && history.state.emg) history.back();
+  };
+  $("#emg-fechar").addEventListener("click", () => fechar(false));
+  addEventListener("popstate", () => fechar(true));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(false); });
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-abrir-emergencia]"); if (a) { e.preventDefault(); document.querySelector("nav")?.classList.remove("aberto"); abrir(); } });
+
+  // ---------- plano familiar ----------
+  const CAMPOS = [["encontro", "Ponto de encontro da família"], ["rota", "Rota de fuga a partir de casa"], ["contatoFora", "Contato de fora da região (nome e telefone)"], ["membros", "Quem mora com você (nome, idade, necessidades)", 1], ["saude", "Medicamentos e cuidados especiais", 1], ["pets", "Animais de estimação"], ["docs", "Onde ficam documentos e kit"]];
+  const plano = ler("plano_familiar_supe", {});
+  $("#emg-plano-campos").innerHTML = CAMPOS.map(([k, t, area]) => `<label class="emg-campo"><span>${t}</span>${area ? `<textarea data-k="${k}" rows="3" maxlength="500">${esc(plano[k] || "")}</textarea>` : `<input data-k="${k}" maxlength="200" value="${esc(plano[k] || "")}">`}</label>`).join("");
+  $("#emg-plano-campos").addEventListener("input", (e) => {
+    if (!e.target.dataset.k) return;
+    plano[e.target.dataset.k] = e.target.value; gravar("plano_familiar_supe", plano);
+    $("#emg-plano-msg").textContent = "✓ Salvo neste aparelho.";
+  });
+
+  // ---------- kit (mesma chave do site: kit_supe) ----------
+  const desenharKit = () => {
+    const marcados = ler("kit_supe", []), itens = window.SUPE_KIT_ITENS;
+    $("#emg-lista-kit").innerHTML = itens.map((t, i) => `<label class="emg-check"><input type="checkbox" value="${i}" ${marcados.includes(i) ? "checked" : ""}><span>${t}</span></label>`).join("");
+    $("#emg-barra-kit").style.width = (marcados.length / itens.length) * 100 + "%";
+    $("#emg-txt-kit").textContent = marcados.length === itens.length ? "✅ Kit completo!" : `${marcados.length} de ${itens.length} itens prontos`;
+  };
+  $("#emg-lista-kit").addEventListener("change", () => {
+    gravar("kit_supe", [...raiz.querySelectorAll("#emg-lista-kit input:checked")].map((x) => Number(x.value)));
+    desenharKit(); dispatchEvent(new Event("supe:kit"));
+  });
+
+  // ---------- contatos e pontos de apoio ----------
+  const botoesFone = (txt) => String(txt).split("/").map((p) => p.trim()).filter((p) => tel(p).length >= 3).map((p) => `<a class="emg-fone" href="tel:${tel(p)}">📞 ${esc(p)}</a>`).join("");
+  const desenharContatos = () => {
+    const l = ler("contatos_supe", []);
+    $("#emg-contatos").innerHTML = l.length ? l.map((c, i) => `<div class="emg-item"><div><strong>${esc(c.nome)}</strong></div><div class="emg-acoes">${botoesFone(c.fone)}<button type="button" class="emg-x" data-del="${i}" aria-label="Remover ${esc(c.nome)}">🗑️</button></div></div>`).join("") : `<p class="emg-nota">Nenhum contato salvo ainda. Adicione familiares e vizinhos abaixo.</p>`;
+  };
+  $("#emg-contatos").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (!b) return; const l = ler("contatos_supe", []); l.splice(Number(b.dataset.del), 1); gravar("contatos_supe", l); desenharContatos(); });
+  $("#emg-form-contato").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = e.target, l = ler("contatos_supe", []);
+    l.push({ nome: f.nome.value.trim(), fone: f.fone.value.trim() }); gravar("contatos_supe", l); f.reset(); desenharContatos();
+  });
+  const GRUPOS = { ABRIGO_TEMPORARIO: "🏠 Abrigos", SAUDE_EMERGENCIA: "🏥 Saúde", DEFESA_RESGATE: "🛡️ Defesa e resgate" };
+  const desenharApoios = () => {
+    const dados = typeof pontosApoio !== "undefined" ? pontosApoio : [];
+    $("#emg-apoios").innerHTML = Object.entries(GRUPOS).map(([cat, nome]) => `<h4>${nome}</h4>` + dados.filter((p) => p.categoria === cat).map((p) => `<div class="emg-item emg-col"><div><strong>${esc(p.nome)}</strong><br><small>${esc(p.endereco)} · ${esc(p.capacidade)}</small></div><div class="emg-acoes">${botoesFone(p.contato)}</div></div>`).join("")).join("");
+  };
+
+  // ---------- status offline + PWA ----------
+  async function status() {
+    const el = $("#emg-status"); let pronto = false;
+    try { pronto = !!(await navigator.serviceWorker?.getRegistration())?.active; } catch (e) {}
+    el.className = "emg-status " + (navigator.onLine ? "on" : "off");
+    el.textContent = !navigator.onLine ? "📴 Sem internet: usando os dados salvos neste aparelho" : pronto ? "✅ Pronto para uso offline" : "ℹ️ Para usar offline, abra o site uma vez com internet (endereço https).";
+  }
+  addEventListener("online", status); addEventListener("offline", status);
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(status).catch(() => {}));
+
+  if (location.hash === "#emergencia" || new URLSearchParams(location.search).has("emergencia")) addEventListener("DOMContentLoaded", () => abrir(false));
+})();
+
+// ==========================================
+// BASE DE DADOS: PONTOS DE APOIO E ABRIGOS
+// ==========================================
+const pontosApoio = [
+  {
+    id: "ponto-1",
+    nome: "Estádio Municipal Cícero Miranda",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "Ginásio / Alojamento",
+    coords: [-23.4618, -46.5475],
+    endereco: "Vila Galvão, Guarulhos - SP",
+    capacidade: "500 pessoas",
+    contato: "(11) 2451-5588",
+    bairrosAtendidos: ["Vila Galvão", "Torres Tibagy", "Gopoúva"]
+  },
+  {
+    id: "ponto-2",
+    nome: "EPG Amador Bueno",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "Escola Municipal",
+    coords: [-23.4475, -46.4180],
+    endereco: "Pimentas, Guarulhos - SP",
+    capacidade: "250 pessoas",
+    contato: "(11) 2484-1000",
+    bairrosAtendidos: ["Pimentas", "Jardim Maria Dirce", "Jardim Centenário"]
+  },
+  {
+    id: "ponto-3",
+    nome: "UPA Cumbica",
+    categoria: "SAUDE_EMERGENCIA",
+    tipo: "Unidade de Pronto Atendimento 24h",
+    coords: [-23.4410, -46.4620],
+    endereco: "Av. Curuçá, 250 - Cumbica",
+    capacidade: "Atendimento 24h",
+    contato: "192 / (11) 2412-0000",
+    bairrosAtendidos: ["Cumbica", "Jardim Nova Cumbica"]
+  },
+  {
+    id: "ponto-4",
+    nome: "5º Grupamento de Bombeiros / Posto Macedo",
+    categoria: "DEFESA_RESGATE",
+    tipo: "Corpo de Bombeiros / Resgate",
+    coords: [-23.4580, -46.5150],
+    endereco: "Av. Mariana Ubaldina do Espírito Santo, 731",
+    capacidade: "Unidade Operacional",
+    contato: "193",
+    bairrosAtendidos: ["Macedo", "Centro", "Bom Clima"]
+  },
+  {
+    id: "ponto-5",
+    nome: "CEU Paraíso Alvorada / EPG",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Escola de Apoio",
+    coords: [-23.4870, -46.4250],
+    endereco: "Vila Any, Guarulhos - SP",
+    capacidade: "400 pessoas",
+    contato: "(11) 2480-2000",
+    bairrosAtendidos: ["Vila Any", "Jardim Pantanal", "Itaim"]
+  },
+  {
+    id: "ponto-6",
+    nome: "CEU Pimentas",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Centro Comunitário",
+    coords: [-23.4402, -46.4023],
+    endereco: "Estr. do Caminho Velho, 351 - Pimentas",
+    capacidade: "600 pessoas",
+    contato: "(11) 2484-4122",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-7",
+    nome: "CEU Presidente Dutra",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Centro Comunitário",
+    coords: [-23.4158, -46.4431],
+    endereco: "Rua Valdemar de Paula, 132 - Jd. Presidente Dutra",
+    capacidade: "450 pessoas",
+    contato: "(11) 2431-3000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-8",
+    nome: "CEU Bambi / Bonsucesso",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Centro Comunitário",
+    coords: [-23.3872, -46.4089],
+    endereco: "Rua Virasoro, 400 - Parque Residencial Bambi",
+    capacidade: "400 pessoas",
+    contato: "(11) 2408-5500",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-9",
+    nome: "CEU Continental",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Centro Comunitário",
+    coords: [-23.4198, -46.5491],
+    endereco: "Rua Sete de Setembro, 257 - Parque Continental",
+    capacidade: "350 pessoas",
+    contato: "(11) 2086-1000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-10",
+    nome: "UPA São João",
+    categoria: "SAUDE_EMERGENCIA",
+    tipo: "Unidade de Pronto Atendimento 24h",
+    coords: [-23.3981, -46.4621],
+    endereco: "Rua Jamil João Zarif, 651 - Jd. São João",
+    capacidade: "Atendimento 24h",
+    contato: "192 / (11) 2468-0000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-11",
+    nome: "Hospital Geral de Guarulhos (HGG)",
+    categoria: "SAUDE_EMERGENCIA",
+    tipo: "Hospital Regional / Emergência",
+    coords: [-23.4428, -46.5025],
+    endereco: "Alameda dos Lírios, 300 - Parque Cecap",
+    capacidade: "Atendimento de Alta Complexidade",
+    contato: "(11) 2408-8000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-12",
+    nome: "Hospital Municipal Urgências (HMU)",
+    categoria: "SAUDE_EMERGENCIA",
+    tipo: "Hospital de Urgência",
+    coords: [-23.4831, -46.5385],
+    endereco: "Rua José Maurício, 191 - Centro",
+    capacidade: "Atendimento 24h",
+    contato: "(11) 2472-5000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-13",
+    nome: "CEU Cumbica",
+    categoria: "ABRIGO_TEMPORARIO",
+    tipo: "CEU / Centro Comunitário",
+    coords: [-23.4431, -46.4528],
+    endereco: "Av. Atalaia do Norte, 743 - Cumbica",
+    capacidade: "500 pessoas",
+    contato: "(11) 2412-1000",
+    bairrosAtendidos: []
+  },
+  {
+    id: "ponto-14",
+    nome: "Sede da Defesa Civil de Guarulhos",
+    categoria: "DEFESA_RESGATE",
+    tipo: "Defesa Civil / Central de Resgate",
+    coords: [-23.4688, -46.5262],
+    endereco: "Rua Doutor Nilo Peçanha, 125 - Centro",
+    capacidade: "Central de Operações e Monitoramento",
+    contato: "199 / (11) 2408-3000",
+    bairrosAtendidos: []
+  }
+];

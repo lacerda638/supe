@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPE</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="emergencia.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <meta name="theme-color" content="#0a0a0b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,19 +39,21 @@
       <a href="#preparese">Prepare-se</a>
       <a href="#mapa-risco">Mapa de Risco</a>
       <a href="#contato">Contato</a>
+      <a href="#emergencia" class="link-emg" data-abrir-emergencia>🛟 Modo Emergência</a>
     </div>
 
     <!-- BOTÕES NO CANTO DIREITO DA NAV -->
-    <div class="nav-botoes-direita" style="display: flex; align-items: center; gap: 12px;">
+    <div class="nav-botoes-direita">
       <!-- BOTÃO DE ALTERNAR TEMA -->
       <button type="button" id="btn-alternar-tema" class="btn-tema" title="Alternar Modo Claro/Escuro">
         <span id="icone-tema">🌙</span>
       </button>
 
       <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false" onclick="this.closest('nav').classList.toggle('aberto');this.setAttribute('aria-expanded',this.closest('nav').classList.contains('aberto'))">☰</button>
+      <button type="button" class="btn-emg" data-abrir-emergencia title="Modo Emergência (funciona offline)"><span aria-hidden="true">🛟</span><span class="emg-txt">Modo Emergência</span></button>
       <!-- BOTÃO SOS -->
       <a href="#sos-emergencia" class="btn-sos">
-        <span class="sos-icon">🚨</span> SOS EMERGÊNCIA
+        <span class="sos-icon">🚨</span><span class="sos-txt"> SOS EMERGÊNCIA</span>
       </a>
     </div>
   </nav>
@@ -415,6 +422,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
   <!-- JS PRINCIPAL -->
+  <script src="dados.js"></script>
+  <script src="emergencia.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
