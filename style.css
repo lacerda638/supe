@@ -83,11 +83,11 @@
   --nav-btn: rgba(255, 255, 255, .09);
   --nav-menu: #0a1a3f;
   --logo-grad: linear-gradient(120deg, #ffffff 0%, #7dd3fc 55%, #38bdf8 100%);
+  --ac: var(--prim);
 }
 
 /* Tema claro: azul claro, branco e ciano, textos pretos */
-:root[data-tema="claro"],
-[data-tema="claro"] {
+:root[data-tema="claro"] {
   color-scheme: light;
 
   --bg: #e6f7ff;
@@ -140,11 +140,6 @@
   --nav-btn: rgba(255, 255, 255, .78);
   --nav-menu: #ffffff;
   --logo-grad: linear-gradient(120deg, #075985, #0e7490 60%, #0891b2);
-}
-
-/* Cor de destaque padrão de cada seção / cartão (sobrescrita mais abaixo) */
-:root {
-  --ac: var(--prim);
 }
 
 /* ==========================================================================
@@ -211,7 +206,8 @@ textarea {
   font-family: inherit;
 }
 
-button {
+button,
+label {
   cursor: pointer;
 }
 
@@ -234,12 +230,6 @@ p {
   outline: 3px solid var(--prim);
   outline-offset: 3px;
   border-radius: 6px;
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: none;
 }
 
 section[id],
@@ -269,7 +259,7 @@ body.tem-alerta header[id] {
   background: transparent;
 }
 
-/* Campos de formulário (base) */
+/* Campos de formulário */
 select,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 textarea {
@@ -296,13 +286,13 @@ textarea {
 }
 
 select:hover,
-input:not([type="checkbox"]):not([type="range"]):hover,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
 textarea:hover {
   border-color: color-mix(in srgb, var(--prim) 55%, var(--borda));
 }
 
 select:focus,
-input:not([type="checkbox"]):not([type="range"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 textarea:focus {
   border-color: var(--prim);
   box-shadow: var(--foco);
@@ -325,12 +315,7 @@ input[type="checkbox"]:checked {
   animation: marcar .35s var(--ease-mola);
 }
 
-label {
-  cursor: pointer;
-}
-
-/* Transição base dos cartões (declarada antes do [data-anim] de propósito:
-   no modo "stagger" a regra de entrada tem prioridade pela ordem) */
+/* Transição base dos cartões */
 :is(.card, .objetivo-card, .previsao-card, .painel-card, .contato-info,
     .contato-formulario, .sos-coluna, .simulation-card, .acumulado-item,
     .info-item-clima, .plano-card-interno) {
@@ -421,7 +406,6 @@ label {
 [data-anim="dir"] { transform: translateX(48px); }
 [data-anim="zoom"] { transform: scale(.94); }
 
-/* O contêiner "stagger" fica visível; os filhos entram em cascata */
 [data-anim="stagger"] {
   opacity: 1;
   transform: none;
@@ -456,7 +440,6 @@ label {
 [data-anim="stagger"] > :nth-child(6) { transition-delay: .45s; }
 [data-anim="stagger"] > :nth-child(n+7) { transition-delay: .54s; }
 
-/* Depois da entrada: sem atraso e com transições rápidas para o hover */
 [data-anim="stagger"].pronto > * {
   transition:
     opacity .35s var(--ease),
@@ -678,11 +661,9 @@ body.tem-alerta nav {
 
 .btn-menu {
   display: none;
-  position: relative;
   font-size: 20px;
 }
 
-/* Botão de emergência da navegação (estilos principais em emergencia.css) */
 .acoes-nav .btn-emg {
   font-family: var(--fonte);
 }
@@ -710,7 +691,7 @@ main > section {
 .funcionalidades { --ac: var(--azul); }
 #historico { --ac: var(--roxo); }
 #plano-familiar { --ac: var(--verde); }
-.sobre { --ac: var(--amarelo); }
+.sobre,
 #objetivos { --ac: var(--amarelo); }
 #clima { --ac: var(--prim); }
 #previsao { --ac: var(--laranja); }
@@ -986,7 +967,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   display: block;
 }
 
-/* Marcador colorido no topo de cada cartão (cresce no hover) */
 .card::after,
 .objetivo-card::after,
 .previsao-card::after,
@@ -1009,7 +989,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   transition: width .5s var(--ease);
 }
 
-/* Holofote que segue o ponteiro (--mx / --my definidos em main.js) */
 .card::before,
 .objetivo-card::before,
 .previsao-card::before,
@@ -1115,7 +1094,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   background: color-mix(in srgb, var(--ac, var(--prim)) 26%, transparent);
 }
 
-/* Grid 4 colunas -> 2 -> 1 (sempre simétrico) */
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1124,7 +1102,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   margin-top: 36px;
 }
 
-/* Prepare-se: 3 cartões de mesma altura */
 .prep-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
@@ -1182,8 +1159,17 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   align-items: stretch;
 }
 
-.hist-card-dados { --ac: var(--azul); }
-.hist-card-ocorrencias { --ac: var(--laranja); }
+.hist-card-dados {
+  --ac: var(--azul);
+  display: flex;
+  flex-direction: column;
+}
+
+.hist-card-ocorrencias {
+  --ac: var(--laranja);
+  display: flex;
+  flex-direction: column;
+}
 
 .hist-card-dados h3,
 .hist-card-ocorrencias h3 {
@@ -1243,12 +1229,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   color: var(--suave);
 }
 
-/* O gráfico ocupa o espaço restante do cartão, alinhando as bases */
-.hist-card-dados {
-  display: flex;
-  flex-direction: column;
-}
-
 .grafico-wrapper {
   display: flex;
   flex: 1;
@@ -1305,11 +1285,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
 .grafico-coluna:nth-child(5) .grafico-barra { animation-delay: .24s; }
 .grafico-coluna:nth-child(6) .grafico-barra { animation-delay: .3s; }
 .grafico-coluna:nth-child(7) .grafico-barra { animation-delay: .36s; }
-
-.hist-card-ocorrencias {
-  display: flex;
-  flex-direction: column;
-}
 
 .lista-ocorrencias-wrapper {
   flex: 1 1 auto;
@@ -1456,7 +1431,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   padding: clamp(16px, 3vw, 26px);
 }
 
-/* 2 x 2 simétrico (antes gerava 3 + 1 torto) */
 .plano-grid-campos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1734,7 +1708,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
 /* ==========================================================================
    14. PREVISÃO DA SEMANA
    ========================================================================== */
-/* Grid "flex centralizado": linhas incompletas ficam sempre centralizadas */
 .previsao-cards,
 .painel-grid {
   --gap: 16px;
@@ -2132,10 +2105,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   box-shadow: var(--foco), 0 3px 10px rgba(0, 0, 0, .35);
 }
 
-#slider-chuva:focus-visible {
-  outline: none;
-}
-
 .btn-group {
   display: flex;
   flex-wrap: wrap;
@@ -2260,7 +2229,6 @@ body[data-chuva="forte"] .chuva i { width: 2.5px; height: 84px; }
   background: var(--bg2);
 }
 
-/* Leaflet: tema escuro nos tiles e componentes coerentes com o site */
 :root[data-tema="escuro"] .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.92) saturate(.85);
 }
@@ -2809,7 +2777,6 @@ footer::before {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* 3 cartões em 2 colunas: o último ocupa a linha inteira (simétrico) */
   .prep-grid > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -2867,6 +2834,13 @@ footer::before {
     transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
   }
 
+  nav.aberto {
+    background: var(--nav-bg);
+    border-bottom-color: var(--nav-borda);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
   nav.aberto .links {
     opacity: 1;
     visibility: visible;
@@ -2883,23 +2857,13 @@ footer::before {
     display: none;
   }
 
-  nav.aberto {
-    background: var(--nav-bg);
-    border-bottom-color: var(--nav-borda);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-
   .painel-grid {
     --cols: 3;
   }
 }
 
 @media (max-width: 760px) {
-  .plano-grid-campos {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  .plano-grid-campos,
   .objetivos-cards {
     grid-template-columns: minmax(0, 1fr);
   }
