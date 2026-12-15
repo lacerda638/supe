@@ -13,10 +13,10 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(120deg, var(--azul), var(--prim));
+  background: var(--grad);
   color: #fff;
   font: 800 15px var(--fonte);
-  white-space:nowrap;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(56, 189, 248, .35);
   transition: transform .3s var(--ease), box-shadow .3s;
@@ -74,7 +74,7 @@ body.emg-aberto {
   align-items: center;
   gap: 10px;
   padding: max(12px, env(safe-area-inset-top)) 16px 12px;
-  background: linear-gradient(120deg, var(--azul), var(--prim));
+  background: var(--grad);
   color: #fff;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
@@ -117,7 +117,7 @@ body.emg-aberto {
   font-weight: 700;
   text-align: center;
   background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
+  color: var(--ok-t);
   border-bottom: 1px solid var(--borda);
   display: flex;
   align-items: center;
@@ -128,7 +128,7 @@ body.emg-aberto {
 
 .emg-status.off {
   background: rgba(245, 158, 11, 0.18);
-  color: #d97706;
+  color: var(--aviso-t);
   border-bottom-color: rgba(245, 158, 11, 0.3);
 }
 
@@ -483,7 +483,7 @@ body.emg-aberto {
   min-height: 46px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(120deg, var(--azul), var(--prim));
+  background: var(--grad);
   color: #fff;
   font: 800 14px var(--fonte);
   cursor: pointer;
@@ -515,9 +515,6 @@ body.emg-aberto {
 @media (max-width: 900px) {
   .link-emg {
     display: block;
-  }
-  .links .link-emg {
-    color: var(--nav-h);
   }
 }
 

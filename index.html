@@ -1,60 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
-  <link rel="icon" href="images/logo.png" type="image/png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SUPE</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="emergencia.css">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <meta name="theme-color" content="#0a0a0b">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <script>try{document.documentElement.dataset.tema=localStorage.getItem('tema_supe')||'escuro'}catch(e){document.documentElement.dataset.tema='escuro'}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPE — Sistema Urbano de Prevenção a Enchentes | Guarulhos</title>
+  <meta name="description" content="Monitoramento climático, mapa de risco, plano familiar e modo de emergência offline para prevenção de enchentes em Guarulhos." />
+  <noscript>
+    <style>
+      [data-anim], [data-anim] > * { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <!-- PWA / Manifest -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Tipografia & Estilos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Folhas de estilo do projeto -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="emergencia.css" />
+
+  <script>
+    // Aplica o tema salvo antes da pintura inicial para evitar piscar a tela
+    try {
+      const temaSalvo = localStorage.getItem("tema_supe");
+      if (temaSalvo === "claro" || temaSalvo === "escuro") {
+        document.documentElement.dataset.tema = temaSalvo;
+      }
+    } catch (e) {}
+  </script>
 </head>
-<body id="corpo-site">
+<body>
   <div id="progresso"></div>
+  <div id="alerta-topo" style="display: none;"></div>
 
-  <!-- BANNER DE ALERTA NO TOPO -->
-  <div class="alerta-topo" id="alerta-topo">
-    ⚠️ ALERTA DE TEMPESTADE EM GUARULHOS
-  </div>
+  <nav>
+    <a class="logo-principal" href="#inicio" aria-label="SUPE — ir para o início">SUPE</a>
 
- <nav>
-    <div class="logo">
-      <span class="logo-principal">SUPE</span>
-      <span class="logo-secundario">Monitoramento Climático</span>
-    </div>
-
-    <!-- LINKS CENTRALIZADOS -->
-    <div class="links">
+    <div class="links" id="menu-links">
       <a href="#inicio">Início</a>
-      <a href="#clima">Clima</a>
-      <a href="#preparese">Prepare-se</a>
       <a href="#mapa-risco">Mapa de Risco</a>
-      <a href="#contato">Contato</a>
-      <a href="#emergencia" class="link-emg" data-abrir-emergencia>🛟 Modo Emergência</a>
+      <a href="#preparese">Prepare-se</a>
+      <a href="#historico">Histórico</a>
+      <a href="#sos-emergencia">SOS</a>
     </div>
 
-    <!-- BOTÕES NO CANTO DIREITO DA NAV -->
-    <div class="nav-botoes-direita">
-      <!-- BOTÃO DE ALTERNAR TEMA -->
-      <button type="button" id="btn-alternar-tema" class="btn-tema" title="Alternar Modo Claro/Escuro">
+    <div class="acoes-nav">
+      <button type="button" class="btn-emg" data-abrir-emergencia aria-label="Abrir Modo Emergência">
+        <span aria-hidden="true">🛟</span><span class="emg-txt">Emergência</span>
+      </button>
+      <button type="button" class="btn-tema" id="btn-alternar-tema" aria-label="Alternar tema claro/escuro">
         <span id="icone-tema">🌙</span>
       </button>
-
-      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false" onclick="this.closest('nav').classList.toggle('aberto');this.setAttribute('aria-expanded',this.closest('nav').classList.contains('aberto'))">☰</button>
-      <button type="button" class="btn-emg" data-abrir-emergencia title="Modo Emergência (funciona offline)"><span aria-hidden="true">🛟</span><span class="emg-txt">Modo Emergência</span></button>
-      <!-- BOTÃO SOS -->
-      <a href="#sos-emergencia" class="btn-sos">
-        <span class="sos-icon">🚨</span><span class="sos-txt"> SOS EMERGÊNCIA</span>
-      </a>
+      <button type="button" class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">☰</button>
     </div>
   </nav>
 
@@ -66,13 +75,12 @@
         <span class="selo"><b></b> Monitoramento ativo</span>
         <h1>Antecipe riscos. Proteja vidas.</h1>
         <p>
-          Monitoramento climático, alertas preventivos e
-          informações em tempo real.
+          Monitoramento climático, alertas preventivos, histórico pluvial e plano familiar em tempo real ou offline.
         </p>
         <div class="hero-botoes">
           <a class="btn-p" href="#clima">Previsão do tempo</a>
+          <a class="btn-s" href="#plano-familiar">Meu Plano Familiar</a>
           <a class="btn-s" href="#mapa-risco">Ver mapa de risco</a>
-          <a class="btn-s" href="#contato">Contato</a>
         </div>
       </div>
 
@@ -91,8 +99,7 @@
         <span data-anim class="mini-titulo">Funcionalidades</span>
         <h2 data-anim>Ferramentas para monitoramento e prevenção</h2>
         <p data-anim class="descricao">
-          O SUPE reúne informações climáticas, alertas preventivos e monitoramento em tempo real
-          para ajudar a população de Guarulhos.
+          O SUPE reúne informações climáticas, alertas preventivos, histórico de chuvas e planos de preparação para proteger a população de Guarulhos.
         </p>
 
         <div data-anim="stagger" class="cards">
@@ -102,15 +109,223 @@
             <p>Acompanhe previsões climáticas e possíveis chuvas intensas.</p>
           </div>
           <div class="card">
-            <span class="icone">🗺️</span>
-            <h3>Mapa de risco</h3>
-            <p>Visualize áreas vulneráveis a enchentes em Guarulhos.</p>
+            <span class="icone">📊</span>
+            <h3>Histórico Climático</h3>
+            <p>Registros oficiais de chuvas e pontos de alagamento em Guarulhos.</p>
           </div>
           <div class="card">
-            <span class="icone">🔔</span>
-            <h3>Alertas preventivos</h3>
-            <p>Receba informações importantes sobre riscos climáticos.</p>
+            <span class="icone">👨‍👩‍👧‍👦</span>
+            <h3>Plano Familiar</h3>
+            <p>Monte o plano de segurança da sua família com checklist unificada.</p>
           </div>
+          <div class="card">
+            <span class="icone">🛟</span>
+            <h3>Modo Emergência Offline</h3>
+            <p>Acesso rápido a telefones, kit, rotas e plano mesmo sem internet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO CLIMÁTICO (NOVA SEÇÃO) -->
+      <section class="historico-climatico" id="historico">
+        <span data-anim class="mini-titulo">Histórico Climático</span>
+        <h2 data-anim>Chuvas e Ocorrências em Guarulhos</h2>
+        <p data-anim class="descricao">
+          Dados pluviométricos reais consolidados e registros históricos de alagamentos. Fontes oficiais: CEMADEN, INMET e Defesa Civil de Guarulhos.
+        </p>
+
+        <div data-anim class="filtros-historico">
+          <div class="filtro-grupo">
+            <label for="hist-periodo">Período:</label>
+            <select id="hist-periodo">
+              <option value="mensal">Últimos Meses (2025/2026)</option>
+              <option value="semanal">Últimas Semanas</option>
+              <option value="diario">Histórico Diário Recente</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo">
+            <label for="hist-bairro">Filtrar por Região/Bairro:</label>
+            <select id="hist-bairro">
+              <option value="todos">Todos os bairros com registro</option>
+            </select>
+          </div>
+
+          <div class="info-atualizacao-historico">
+            Última atualização: <span id="hist-data-atualizacao">--/--/---- --:--</span>
+          </div>
+        </div>
+
+        <div data-anim="zoom" class="historico-grid">
+          <!-- Card de Estatísticas Pluviais -->
+          <div class="card hist-card-dados">
+            <h3>Acumulados Pluviométricos</h3>
+            <div class="acumulados-grid">
+              <div class="acumulado-item">
+                <span class="num-titulo">Média Mensal</span>
+                <strong id="acumulado-mes">184 mm</strong>
+                <small>Ref. Verão / Chuvas</small>
+              </div>
+              <div class="acumulado-item">
+                <span class="num-titulo">Máxima 24h</span>
+                <strong id="acumulado-max">92.4 mm</strong>
+                <small>Cumbica (Fev/2025)</small>
+              </div>
+              <div class="acumulado-item">
+                <span class="num-titulo">Total Ano (Est.)</span>
+                <strong id="acumulado-ano">1.420 mm</strong>
+                <small>Guarulhos Geral</small>
+              </div>
+            </div>
+
+            <div class="grafico-wrapper">
+              <div class="grafico-header">
+                <span>Precipitação (mm)</span>
+                <span class="grafico-legenda">■ Chuva Registrada</span>
+              </div>
+              <div id="grafico-chuvas" class="grafico-container">
+                <!-- Gráfico SVG interativo gerado por JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Card de Registros de Alagamentos -->
+          <div class="card hist-card-ocorrencias">
+            <h3>Registros de Ocorrências e Alagamentos</h3>
+            <p class="hist-sub">Histórico mapeado pela Defesa Civil de Guarulhos</p>
+            <div class="lista-ocorrencias-wrapper">
+              <ul id="lista-ocorrencias" class="lista-ocorrencias">
+                <!-- Inserido dinamicamente por JS -->
+              </ul>
+            </div>
+            <div class="fontes-notificacao">
+              <strong>Fontes:</strong> CEMADEN (Rede Observacional), INMET (Estação Guarulhos - A743) e Defesa Civil Municipal.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEU PLANO FAMILIAR (NOVA SEÇÃO) -->
+      <section class="plano-familiar-secao" id="plano-familiar">
+        <span data-anim class="mini-titulo">Prevenção Familiar</span>
+        <h2 data-anim>Meu Plano de Emergência Familiar</h2>
+        <p data-anim class="descricao">
+          Organize e prepare sua família para situações de risco. Os dados são salvos localmente e estarão disponíveis no Modo Emergência, mesmo totalmente offline.
+        </p>
+
+        <div data-anim="zoom" class="plano-box">
+          <div class="plano-header">
+            <div class="plano-progresso-container">
+              <div class="plano-progresso-texto">
+                <span>Progresso da Preparação Familiar:</span>
+                <strong id="plano-porcentagem">0%</strong>
+              </div>
+              <div class="plano-barra"><div id="plano-barra-progresso"></div></div>
+            </div>
+            <div class="plano-acoes-topo">
+              <button type="button" class="btn-plano-exportar" id="btn-exportar-pdf">
+                📄 Exportar / Imprimir Plano
+              </button>
+            </div>
+          </div>
+
+          <form id="form-plano-familiar" class="plano-form-corpo">
+            <div class="plano-grid-campos">
+              <!-- Bloco 1: Informações Básicas -->
+              <div class="plano-card-interno">
+                <div class="plano-card-titulo">
+                  <span>👨‍👩‍👧‍👦</span>
+                  <h3>Integrantes da Família</h3>
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-membros">Nomes, idades e grau de parentesco:</label>
+                  <textarea id="plano-membros" rows="3" placeholder="Ex: Maria (Mãe - 42 anos), João (Filho - 12 anos), Pedro (Avô - 71 anos)"></textarea>
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-necessidades">Necessidades Especiais / Saúde:</label>
+                  <textarea id="plano-necessidades" rows="2" placeholder="Ex: Pedro necessita de auxílio para locomoção e remédios de hipertensão"></textarea>
+                </div>
+              </div>
+
+              <!-- Bloco 2: Contatos Rápidos -->
+              <div class="plano-card-interno">
+                <div class="plano-card-titulo">
+                  <span>📞</span>
+                  <h3>Contatos de Emergência</h3>
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-contato-nome">Nome do Contato Principal:</label>
+                  <input type="text" id="plano-contato-nome" placeholder="Ex: Tio Carlos (Mora em área alta)">
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-contato-tel">Telefone / WhatsApp:</label>
+                  <input type="tel" id="plano-contato-tel" placeholder="Ex: (11) 99999-8888">
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-contato-fora">Contato fora da área de risco:</label>
+                  <input type="text" id="plano-contato-fora" placeholder="Ex: Tia Ana - São Paulo: (11) 98888-7777">
+                </div>
+              </div>
+
+              <!-- Bloco 3: Pontos de Encontro e Fuga -->
+              <div class="plano-card-interno">
+                <div class="plano-card-titulo">
+                  <span>📍</span>
+                  <h3>Pontos de Encontro e Rotas</h3>
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-encontro-casa">Ponto de Encontro próximo à residência:</label>
+                  <input type="text" id="plano-encontro-casa" placeholder="Ex: Praça da Igreja Matriz - Av. Principal">
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-encontro-fora">Ponto de Encontro Alternativo (fora do bairro):</label>
+                  <input type="text" id="plano-encontro-fora" placeholder="Ex: Casa do Tio Carlos - Macedo">
+                </div>
+                <div class="campo-grupo">
+                  <label for="plano-rota-fuga">Rota de fuga definida:</label>
+                  <input type="text" id="plano-rota-fuga" placeholder="Ex: Subir pela Rua das Flores até a Av. Tiradentes">
+                </div>
+              </div>
+
+              <!-- Bloco 4: Preparativos Gerais -->
+              <div class="plano-card-interno">
+                <div class="plano-card-titulo">
+                  <span>📝</span>
+                  <h3>Checklist de Preparação</h3>
+                </div>
+                <div class="checklist-plano-itens">
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="1">
+                    <span>Definimos o ponto de encontro familiar</span>
+                  </label>
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="2">
+                    <span>Todos sabem desligar o registro de água, luz e gás</span>
+                  </label>
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="3">
+                    <span>Documentos importantes estão guardados em sacos impermeáveis</span>
+                  </label>
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="4">
+                    <span>O Kit de Emergência está montado e acessível</span>
+                  </label>
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="5">
+                    <span>Lista de telefones úteis anotada / salva no celular</span>
+                  </label>
+                  <label class="item-chk">
+                    <input type="checkbox" data-chk-plano="6">
+                    <span>Combinamos cuidados com os animais de estimação (se houver)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="plano-status-salvamento">
+              <span id="salvamento-aviso">⚡ Salvo automaticamente no dispositivo</span>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -249,22 +464,24 @@
         <!-- BARRA DE PESQUISA DE BAIRRO E FILTROS -->
         <div data-anim class="busca-e-filtros-container">
           <div class="barra-pesquisa-bairro">
-            <input 
-              type="text" 
-              id="input-busca-bairro" 
+            <input
+              type="text"
+              id="input-busca-bairro"
               placeholder="🔍 Buscar bairro em Guarulhos (ex: Bonsucesso, Cumbica)..."
-              onkeyup="buscarBairro(this.value)"
+              aria-label="Buscar bairro em Guarulhos"
+              autocomplete="off"
+              oninput="buscarBairro(this.value)"
             >
-            <button class="btn-limpar-busca" onclick="limparBuscaBairro()">✕</button>
+            <button type="button" class="btn-limpar-busca" aria-label="Limpar busca" onclick="limparBuscaBairro()">✕</button>
           </div>
 
           <div class="filtros-container">
             <span>Filtrar por risco:</span>
-            <button class="btn-filtro active" onclick="filtrarRisco('todos')">Todos</button>
-            <button class="btn-filtro btn-extremo" onclick="filtrarRisco('extremo')">Extremo</button>
-            <button class="btn-filtro btn-alto" onclick="filtrarRisco('alto')">Alto</button>
-            <button class="btn-filtro btn-medio" onclick="filtrarRisco('médio')">Médio</button>
-            <button class="btn-filtro btn-baixo" onclick="filtrarRisco('baixo')">Baixo</button>
+            <button type="button" class="btn-filtro active" onclick="filtrarRisco('todos', this)">Todos</button>
+            <button type="button" class="btn-filtro btn-extremo" onclick="filtrarRisco('extremo', this)">Extremo</button>
+            <button type="button" class="btn-filtro btn-alto" onclick="filtrarRisco('alto', this)">Alto</button>
+            <button type="button" class="btn-filtro btn-medio" onclick="filtrarRisco('médio', this)">Médio</button>
+            <button type="button" class="btn-filtro btn-baixo" onclick="filtrarRisco('baixo', this)">Baixo</button>
           </div>
         </div>
 
@@ -279,31 +496,26 @@
           </div>
 
           <div data-anim="stagger" class="painel-grid">
-            <!-- STATUS -->
             <div class="painel-card status-card">
               <span class="painel-label">STATUS DO SISTEMA</span>
               <h4 id="status-sistema">Operacional</h4>
             </div>
 
-            <!-- BAIRROS -->
             <div class="painel-card">
               <span class="painel-label">BAIRROS MONITORADOS</span>
               <h2 id="areas-painel">--</h2>
             </div>
 
-            <!-- CLIMA -->
             <div class="painel-card">
               <span class="painel-label">CLIMA ATUAL LOCAL</span>
               <h2 id="clima-painel">--</h2>
             </div>
 
-            <!-- CHUVA -->
             <div class="painel-card">
               <span class="painel-label">VOLUME PLUVIOMÉTRICO (EST.)</span>
               <h2 id="chuva-painel">12 mm</h2>
             </div>
 
-            <!-- RISCO -->
             <div class="painel-card">
               <span class="painel-label">PERIGO PREDOMINANTE</span>
               <h2 id="risco-painel" class="risco-extremo">--</h2>
@@ -385,9 +597,9 @@
           <div class="contato-formulario">
             <h3>📩 Enviar mensagem</h3>
             <form class="form-contato" action="https://formsubmit.co/sistemasupe2026@gmail.com" method="POST">
-              <input type="text" name="nome" placeholder="Seu nome" required>
-              <input type="email" name="email" placeholder="Seu e-mail" required>
-              <textarea name="mensagem" placeholder="Digite sua mensagem..." required></textarea>
+              <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
+              <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" required>
+              <textarea name="mensagem" placeholder="Digite sua mensagem..." aria-label="Sua mensagem" required></textarea>
               <button type="submit">Enviar mensagem</button>
             </form>
           </div>
@@ -407,7 +619,10 @@
         <div class="footer-links">
           <a href="#inicio">Início</a>
           <a href="#clima">Clima</a>
+          <a href="#historico">Histórico</a>
           <a href="#mapa-risco">Mapa</a>
+          <a href="#preparese">Prepare-se</a>
+          <a href="#contato">Contato</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -416,14 +631,11 @@
     </footer>
   </div>
 
-<!-- LEAFLET & HEATMAP -->
+<!-- Leaflet JS e Heatmap -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- Usar a versão estável do CDNJS para o plugin de Heatmap evita conflitos de chave -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
-  <!-- JS PRINCIPAL -->
-  <script src="dados.js"></script>
-  <script src="emergencia.js"></script>
+  <!-- Script principal unificado -->
   <script src="main.js"></script>
 </body>
 </html>
